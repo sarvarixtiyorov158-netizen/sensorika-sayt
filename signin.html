@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish - Sensorika</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container d-flex align-items-center justify-content-center" style="min-height:100vh;">
+        <div class="card p-4 shadow" style="width:100%;max-width:420px;">
+            <h4 class="mb-3">Tizimga kirish</h4>
+
+            <!-- Local login form (no Google) -->
+            <form id="signinForm" novalidate>
+                <div class="mb-3">
+                    <label class="form-label">Foydalanuvchi nomi</label>
+                    <input id="username" class="form-control" type="text" required placeholder="username">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Parol</label>
+                    <input id="password" class="form-control" type="password" required placeholder="parol">
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="submit" class="btn btn-primary">Kirish</button>
+                    <a href="index.html" class="btn btn-link">Orqaga</a>
+                </div>
+                <div id="err" class="text-danger mt-2" style="display:none;"></div>
+            </form>
+
+            <div class="mt-3 text-center">
+                <span>Yoki</span>
+                <button id="showRegisterBtn" class="btn btn-outline-secondary btn-sm ms-2">Ro'yxatdan o'tish</button>
+            </div>
+
+            <!-- Registration form (hidden by default) -->
+            <form id="registerForm" class="mt-3" style="display:none;">
+                <div class="mb-2">
+                    <label class="form-label">Ism</label>
+                    <input id="reg_firstname" class="form-control" type="text" required placeholder="Ism">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Familiya</label>
+                    <input id="reg_lastname" class="form-control" type="text" required placeholder="Familiya">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Yoshi</label>
+                    <input id="reg_age" class="form-control" type="number" min="1" required placeholder="Yoshi">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Tug'ilgan sana</label>
+                    <input id="reg_birthday" class="form-control" type="date" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Google email (majburiy emas)</label>
+                    <input id="reg_google_email" class="form-control" type="email" placeholder="you@gmail.com">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Parol (ro'yxatdan o'tishda belgilang)</label>
+                    <input id="reg_password" class="form-control" type="password" required placeholder="Parol">
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <button id="registerSubmit" type="button" class="btn btn-success">Ro'yxatdan o'tish</button>
+                    <button id="cancelRegister" type="button" class="btn btn-link">Bekor qilish</button>
+                </div>
+
+                <div id="reg_err" class="text-danger mt-2" style="display:none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Use local database and signin handler -->
+    <script src="database.js"></script>
+    <script src="signin.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+/* Small image 'sharpen' and presentation helpers */
+.sharp-img {
+  /* stronger subtle enhancement: increase contrast and saturation for perceived sharpness */
+  filter: contrast(1.12) saturate(1.12) brightness(1.02);
+  /* make transitions smooth when hovering or swapping images */
+  transition: filter 180ms ease, transform 180ms ease;
+  /* ensure images cover their container without distortion */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sharp-img:hover {
+  transform: scale(1.01);
+}
+
+/* specific student image helper used on singlePage */
+.student-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fixed square thumbnail helper for cards */
+.thumb-200 {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  flex: 0 0 200px; /* ensure column doesn't shrink */
+}
+
+/* Improve rendering quality where supported */
+img {
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* prefer crisp edges on supported platforms */
+  image-rendering: optimizeQuality;
+}
+
+/* Hero styles to approximate provided screenshot */
+.hero {
+  background: linear-gradient(180deg, #071229 0%, #061227 60%);
+  color: #fff;
+  position: relative;
+  padding: 6rem 0 0 0;
+  overflow: hidden;
+}
+.hero::before {
+  /* subtle grid overlay */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; padding-top: 3rem; padding-bottom: 6rem; }
+.hero-copy h1 { line-height: 1; }
+.hero-sub { max-width: 36rem; }
+.hero-visual { text-align: right; }
+.hero-illustration { max-width: 520px; width: 100%; height: auto; }
+.hero-ctas .btn-outline-light { color: #fff; border-color: rgba(255,255,255,0.35); }
+
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; overflow: hidden; }
+.hero-wave svg { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 991px) {
+  .hero-visual { text-align: center; margin-top: 1.5rem; }
+  .hero-illustration { max-width: 360px; }
+  .hero-inner { padding-bottom: 3rem; }
+}
+
+/* Mega dropdown styling for 'Kurslar' */
+.dropdown-mega {
+  background: linear-gradient(180deg, rgba(6,18,39,0.98), rgba(2,10,25,0.98));
+  border: none;
+  position: absolute; /* position relative to the navbar/viewport */
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 95vw);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding-top: 0.5rem;
+  box-shadow: 0 8px 30px rgba(2,10,25,0.6);
+  border-radius: 8px;
+  z-index: 1050;
+}
+.dropdown-mega .dropdown-item { color: rgba(255,255,255,0.92); padding-left: 0; }
+.dropdown-mega .dropdown-item:hover { color: #fff; background: transparent; text-decoration: underline; }
+
+/* Do not force full-viewport left/right; allow the menu to be centered under the navbar.
+   For small screens make the mega menu behave like a normal dropdown (static block). */
+@media (max-width: 991px) {
+  .dropdown-mega {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 1rem !important;
+  }
+}
+
+/* ensure navbar acts as positioned ancestor for absolute dropdowns */
+.custom-navbar {
+  position: relative;
+  z-index: 2000;
+}
+
+/* keep dropdown content within viewport when centered */
+.dropdown-mega { overflow: hidden; }
+.dropdown-mega .container { max-width: 100%; }
+
+/* Branch thumbnail cards inside dropdown */
+.branch-card { padding: 6px; border-radius: 8px; }
+.branch-card:hover { background: rgba(255,255,255,0.03); }
+.branch-thumb { width: 100%; height: 90px; overflow: hidden; border-radius: 8px; background: #0a1220; display:flex;align-items:center;justify-content:center; }
+.branch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
